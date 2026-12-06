@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  /* ============ COLORES (cámbialos a tu gusto) ============ */
+  :root {
+    --cielo-arriba: #1b1035;
+    --cielo-abajo:  #5a2a58;
+    --brillo:       #ffd9a8;
+    --papel:        rgba(255, 244, 232, .08);
+    --texto:        #fff4e8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  body {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: var(--texto);
+    background: linear-gradient(180deg, var(--cielo-arriba), var(--cielo-abajo));
+    background-attachment: fixed;
+    overflow: hidden;
+  }
+
+  canvas#luces {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+
+  /* ============ PANTALLA DE ENTRADA ============ */
+  #entrada {
+    position: fixed; inset: 0; z-index: 20;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 1.5rem;
+    background: linear-gradient(180deg, var(--cielo-arriba), var(--cielo-abajo));
+    transition: opacity 1.2s ease, visibility 1.2s;
+  }
+  #entrada.oculta { opacity: 0; visibility: hidden; }
+  #entrada p {
+    font-family: "Pinyon Script", cursive;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    text-align: center;
+    padding: 0 1rem;
+  }
+  #entrada button {
+    font: inherit; font-size: 1.3rem;
+    color: var(--texto);
+    background: transparent;
+    border: 1px solid var(--brillo);
+    border-radius: 999px;
+    padding: .7rem 2rem;
+    cursor: pointer;
+    transition: background .3s, color .3s;
+  }
+  #entrada button:hover,
+  #entrada button:focus-visible { background: var(--brillo); color: var(--cielo-arriba); outline: none; }
+
+  /* ============ PÁGINAS ============ */
+  main {
+    position: fixed; inset: 0; z-index: 1;
+    display: grid; place-items: center;
+    padding: 1.25rem 1.25rem 6rem;
+  }
+
+  .pagina {
+    grid-area: 1 / 1;
+    width: min(100%, 40rem);
+    max-height: calc(100dvh - 8rem);
+    overflow-y: auto;
+    padding: clamp(1.75rem, 6vw, 3.5rem);
+    background: var(--papel);
+    border: 1px solid rgba(255, 217, 168, .35);
+    border-radius: 2rem .5rem 2rem .5rem;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 60px rgba(255, 217, 168, .12);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 217, 168, .4) transparent;
+
+    /* saliendo: se desvanece rápido */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 1s ease, transform 1s ease, visibility 0s 1s;
+  }
+  /* entrando: espera un momento (el "delay") y aparece despacio */
+  .pagina.activa {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 1.6s ease .8s, transform 1.6s ease .8s, visibility 0s .8s;
+  }
+
+  .pagina h1 {
+    font-family: "Pinyon Script", cursive;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 9vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--brillo);
+    text-align: center;
+  }
+  .pagina p {
+    font-size: clamp(1.2rem, 3.4vw, 1.5rem);
+    line-height: 1.7;
+    margin-bottom: 1.1rem;
+  }
+  .pagina .firma { text-align: right; font-style: italic; margin-top: 1.5rem; color: var(--brillo); }
+  .pagina .nota  { text-align: center; font-style: italic; opacity: .8; font-size: 1.1rem; }
+
+  /* ============ NAVEGACIÓN (flechas y puntos) ============ */
+  nav {
+    position: fixed; left: 0; right: 0; bottom: 1.25rem; z-index: 5;
+    display: flex; align-items: center; justify-content: center; gap: 1.25rem;
+  }
+  nav button {
+    width: 3.2rem; height: 3.2rem;
+    font-size: 1.8rem; line-height: 1;
+    color: var(--texto);
+    background: rgba(255, 244, 232, .1);
+    border: 1px solid rgba(255, 217, 168, .5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background .3s, color .3s, opacity .4s;
+  }
+  nav button:hover { background: var(--brillo); color: var(--cielo-arriba); }
+  nav button:focus-visible, #volumen input:focus-visible, #mute:focus-visible { outline: 2px solid var(--brillo); outline-offset: 3px; }
+  nav button.oculto { visibility: hidden; opacity: 0; }
+
+  #puntos { display: flex; gap: .6rem; }
+  #puntos span {
+    width: .6rem; height: .6rem; border-radius: 50%;
+    background: rgba(255, 244, 232, .3);
+    transition: background .6s, transform .6s;
+  }
+  #puntos span.activo { background: var(--brillo); transform: scale(1.4); }
+
+  /* ============ VOLUMEN ============ */
+  #volumen {
+    position: fixed; top: 1rem; right: 1rem; z-index: 5;
+    display: flex; align-items: center; gap: .6rem;
+    padding: .4rem .9rem .4rem .5rem;
+    background: rgba(255, 244, 232, .1);
+    border: 1px solid rgba(255, 217, 168, .5);
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  #mute { font-size: 1.2rem; color: var(--texto); background: none; border: none; cursor: pointer; width: 2rem; }
+  #volumen input { width: 6.5rem; accent-color: var(--brillo); cursor: pointer; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pagina, .pagina.activa, #entrada { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="luces"></canvas>
+
+<div id="entrada">
+  <p>Tengo algo para ti</p>
+  <button id="abrir">Abrir con música</button>
+</div>
+
+<!--
+  Cada <section class="pagina"> es una página. data-cancion es el archivo de música de esa página.
+  Pon las 3 canciones en la misma carpeta que este archivo con esos nombres exactos
+  (o cambia los nombres aquí por los de tus archivos).
+-->
+<main>
+
+  <!-- ============ PÁGINA 1 ============ -->
+  <section class="pagina activa" data-cancion="Primeraparte.mp3">
+    <h1>Para ti</h1>
+    <p>Aquí va el texto de tu primera página. Puedes borrarlo y escribir lo que quieras, corto o largo.</p>
+    <p>Hay días en que las palabras no alcanzan, pero igual quise intentarlo. Quise juntar en un solo lugar todo lo que a veces se me queda en la cabeza y no sé cómo decirte.</p>
+    <p>Mientras suena esta canción, tómate un momento para respirar y leer con calma. No hay prisa.</p>
+  </section>
+
+  <!-- ============ PÁGINA 2 ============ -->
+  <section class="pagina" data-cancion="Segundaparte.mp3">
+    <h1>Lo que he guardado</h1>
+    <p>Aquí va el texto de tu segunda página. Con la segunda canción, la historia sigue.</p>
+    <p>Gracias por las risas que no planeamos, por las conversaciones que se alargaron más de lo previsto y por esos momentos pequeños que terminaron siendo los más importantes.</p>
+    <p>Gracias por cada abrazo, por cada consejo y por cada vez que me escuchaste cuando más lo necesitaba.</p>
+  </section>
+
+  <!-- ============ PÁGINA 3 (la última, palabras finales) ============ -->
+  <section class="pagina" data-cancion="Partefinal.mp3">
+    <h1>Gracias</h1>
+    <p>Aquí van tus palabras finales. Ojalá esta página te haya arrancado una sonrisa, aunque sea pequeña.</p>
+    <p>Si te hizo sentir aunque sea una parte de lo que yo siento al escribirla, entonces valió la pena cada línea de código y cada palabra.</p>
+    <p class="firma">Con cariño, tu nombre</p>
+    <p class="nota">Si quieres, vuelve con la flecha ‹ y recorre todo otra vez.</p>
+  </section>
+
+</main>
+
+<nav>
+  <button id="anterior" class="oculto" aria-label="Página anterior">‹</button>
+  <div id="puntos"></div>
+  <button id="siguiente" aria-label="Página siguiente">›</button>
+</nav>
+
+<div id="volumen">
+  <button id="mute" aria-label="Silenciar o activar el sonido">🔊</button>
+  <input id="control" type="range" min="0" max="100" value="70" aria-label="Volumen">
+</div>
+
+<script>
+  /* ---------- Ajustes ---------- */
+  const SEGUNDOS_FUNDIDO = 3;   // cuánto tarda una canción en apagarse mientras entra la siguiente
+  const VOLUMEN_INICIAL  = 0.7; // de 0 a 1
+
+  /* ---------- Elementos ---------- */
+  const paginas    = [...document.querySelectorAll(".pagina")];
+  const entrada    = document.getElementById("entrada");
+  const btnAnt     = document.getElementById("anterior");
+  const btnSig     = document.getElementById("siguiente");
+  const puntosBox  = document.getElementById("puntos");
+  const control    = document.getElementById("control");
+  const btnMute    = document.getElementById("mute");
+
+  let actual = 0, iniciado = false, volumen = VOLUMEN_INICIAL, volumenPrevio = VOLUMEN_INICIAL;
+
+  /* ---------- Canciones (una por página) ---------- */
+  const pistas = paginas.map(p => {
+    const a = new Audio(p.dataset.cancion);
+    a.loop = true;
+    a.preload = "auto";
+    a.nivel = 0;            // 0 a 1: cuánto se oye esta canción en el fundido
+    return a;
+  });
+
+  function aplicarVolumen(a) { a.volume = Math.max(0, Math.min(1, a.nivel * volumen)); }
+
+  function fundir(a, destino, segundos, alTerminar) {
+    cancelAnimationFrame(a.raf);
+    const inicio = a.nivel, t0 = performance.now();
+    (function paso(t) {
+      const p = Math.min(1, (t - t0) / (segundos * 1000));
+      a.nivel = inicio + (destino - inicio) * p;
+      aplicarVolumen(a);
+      if (p < 1) a.raf = requestAnimationFrame(paso);
+      else if (alTerminar) alTerminar();
+    })(t0);
+  }
+
+  /* ---------- Cambiar de página ---------- */
+  function ir(n) {
+    if (!iniciado || n < 0 || n >= paginas.length || n === actual) return;
+    const vieja = pistas[actual], nueva = pistas[n];
+
+    fundir(vieja, 0, SEGUNDOS_FUNDIDO, () => vieja.pause());
+    nueva.currentTime = 0;
+    nueva.nivel = 0;
+    aplicarVolumen(nueva);
+    nueva.play().catch(() => {});
+    fundir(nueva, 1, SEGUNDOS_FUNDIDO);
+
+    paginas[actual].classList.remove("activa");
+    paginas[n].classList.add("activa");
+    paginas[n].scrollTop = 0;
+    actual = n;
+    actualizarNav();
+  }
+
+  function actualizarNav() {
+    btnAnt.classList.toggle("oculto", actual === 0);
+    btnSig.classList.toggle("oculto", actual === paginas.length - 1);
+    [...puntosBox.children].forEach((d, i) => d.classList.toggle("activo", i === actual));
+    paginas.forEach((p, i) => p.setAttribute("aria-hidden", i === actual ? "false" : "true"));
+  }
+
+  paginas.forEach(() => puntosBox.appendChild(document.createElement("span")));
+  actualizarNav();
+
+  btnSig.addEventListener("click", () => ir(actual + 1));
+  btnAnt.addEventListener("click", () => ir(actual - 1));
+
+  addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") ir(actual + 1);
+    if (e.key === "ArrowLeft")  ir(actual - 1);
+  });
+
+  // Deslizar con el dedo en el celular
+  let x0 = null;
+  addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 60) ir(actual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+
+  /* ---------- Entrar ---------- */
+  document.getElementById("abrir").addEventListener("click", () => {
+    iniciado = true;
+    entrada.classList.add("oculta");
+    pistas[0].play().catch(() => {});   // si falta el archivo, la página igual funciona
+    fundir(pistas[0], 1, 2);
+  });
+
+  /* ---------- Volumen ---------- */
+  control.value = volumen * 100;
+
+  function iconoVolumen() {
+    btnMute.textContent = volumen === 0 ? "🔇" : volumen < 0.4 ? "🔈" : "🔊";
+  }
+  iconoVolumen();
+
+  control.addEventListener("input", () => {
+    volumen = control.value / 100;
+    if (volumen > 0) volumenPrevio = volumen;
+    pistas.forEach(aplicarVolumen);
+    iconoVolumen();
+  });
+
+  btnMute.addEventListener("click", () => {
+    volumen = volumen === 0 ? (volumenPrevio || VOLUMEN_INICIAL) : 0;
+    control.value = volumen * 100;
+    pistas.forEach(aplicarVolumen);
+    iconoVolumen();
+  });
+
+  /* ---------- Luciérnagas de fondo ---------- */
+  const lienzo = document.getElementById("luces");
+  const ctx = lienzo.getContext("2d");
+  const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let ancho, alto, luces = [];
+
+  function ajustar() {
+    ancho = lienzo.width = innerWidth;
+    alto = lienzo.height = innerHeight;
+    const cantidad = Math.min(70, Math.floor(ancho / 18));
+    luces = Array.from({ length: cantidad }, () => ({
+      x: Math.random() * ancho, y: Math.random() * alto,
+      r: Math.random() * 2.2 + 0.8,
+      vx: (Math.random() - 0.5) * 0.25, vy: -Math.random() * 0.3 - 0.05,
+      fase: Math.random() * Math.PI * 2
+    }));
+  }
+
+  function dibujar(t) {
+    ctx.clearRect(0, 0, ancho, alto);
+    for (const l of luces) {
+      if (!reducir) {
+        l.x += l.vx + Math.sin(t / 2000 + l.fase) * 0.15;
+        l.y += l.vy;
+        if (l.y < -10) { l.y = alto + 10; l.x = Math.random() * ancho; }
+      }
+      const brillo = 0.4 + 0.6 * Math.abs(Math.sin(t / 1200 + l.fase));
+      const halo = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, l.r * 7);
+      halo.addColorStop(0, `rgba(255, 217, 168, ${brillo})`);
+      halo.addColorStop(1, "rgba(255, 217, 168, 0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(l.x, l.y, l.r * 7, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(dibujar);
+  }
+
+  addEventListener("resize", ajustar);
+  ajustar();
+  requestAnimationFrame(dibujar);
+</script>
+</body>
+</html>
