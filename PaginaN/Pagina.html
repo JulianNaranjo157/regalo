@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Para ti</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
   /* ============ COLORES (cámbialos a tu gusto) ============ */
   :root {
@@ -19,7 +19,7 @@
   html, body { height: 100%; }
 
   body {
-    font-family: "Lora", Georgia, serif;
+    font-family: "Patrick Hand", "Comic Sans MS", cursive;
     color: var(--texto);
     background: linear-gradient(180deg, var(--cielo-arriba), var(--cielo-abajo));
     background-attachment: fixed;
@@ -43,9 +43,10 @@
   #entrada.oculta { opacity: 0; visibility: hidden; }
   #entrada p {
     font-family: "Pinyon Script", cursive;
-    font-size: clamp(2rem, 7vw, 3.5rem);
+    font-size: clamp(1.9rem, 6.5vw, 3.2rem);
+    line-height: 1.3;
     text-align: center;
-    padding: 0 1rem;
+    padding: 0 1.25rem;
   }
   #entrada button {
     font: inherit; font-size: 1.3rem;
@@ -105,12 +106,12 @@
     text-align: center;
   }
   .pagina p {
-    font-size: clamp(1.05rem, 3vw, 1.25rem);
-    line-height: 1.85;
+    font-size: clamp(1.25rem, 3.6vw, 1.5rem);
+    line-height: 1.6;
     margin-bottom: 1.1rem;
   }
   .pagina .firma { text-align: right; font-style: italic; margin-top: 1.5rem; color: var(--brillo); }
-  .pagina .pregunta { text-align: center; font-style: italic; color: var(--brillo); font-size: clamp(1.2rem, 3.4vw, 1.4rem); margin-top: 1.6rem; }
+  .pagina .pregunta { text-align: center; font-style: italic; color: var(--brillo); font-size: clamp(1.4rem, 4vw, 1.7rem); margin-top: 1.6rem; }
   .pagina .nota  { text-align: center; font-style: italic; opacity: .8; font-size: 1.1rem; }
   .emoji { height: 1.6em; width: auto; vertical-align: -0.35em; }
 
@@ -164,8 +165,8 @@
 <canvas id="luces"></canvas>
 
 <div id="entrada">
-  <p>Tengo algo para ti</p>
-  <button id="abrir">Abrir con música</button>
+  <p>Lee con calma y espero que te guste.<br>¡Feliz Navidad!</p>
+  <button id="abrir">Continuar</button>
 </div>
 
 <!--
@@ -179,33 +180,31 @@
   <section class="pagina activa" data-cancion="Primeraparte.mp3">
     <h1>Natalia</h1>
     <p>Creo que nunca había hecho algo así, pero…</p>
-    <p>Me presento, soy Julian Naranjo, y probablemente pienses por qué una persona como yo está haciendo este tipo de cosas si no te conozco y tú menos a mí.</p>
-    <p>Es chistoso, pero en este mes tan bonito para la mayoría de las personas quería darte las gracias a ti. Tiendo a ser muy tímido, pero lo compenso con mi amabilidad jsjsjs. Pero bueno.</p>
-    <p>La verdad es que, cuando recién te conocí, me caíste súper bien, me sacaste muchas risas y la vida me permitió conocerte al menos por un tiempo corto.</p>
-    <p>Siempre he sido malo para este tipo de cosas, pero espero que te guste esta carta y disfrutes de lo que pude hacer para sacarte una sonrisa también <img class="emoji" src="Bunnyfeli.png" alt="conejito feliz">.</p>
-    <p class="nota">Pulsa la flecha › para seguir.</p>
+    <p>Me presento nuevamente ante ti, soy Julian Naranjo, y probablemente llegues a pensar por qué una persona como yo estaría haciendo este tipo de cosas si no te conozco y tú menos a mí.</p>
+    <p>Es bastante chistoso, pero en este mes tan bonito que se utiliza para dar regalos y agradecer, quería darte las gracias a ti. La verdad es que tiendo a ser muy tímido, pero lo trato de compensar con mi amabilidad jsjsjs. Pero bueno.</p>
+    <p>La realidad es que, cuando recién te conocí, me caíste súper bien, me sacaste muchas risas y la vida me permitió conocerte al menos por un tiempo corto.</p>
+    <p>Siempre he sido malo para este tipo de cosas, así que espero que te guste esta carta junto con el regalo y disfrutes de lo que pude hacer para sacarte una sonrisa, así como lo haces tú <img class="emoji" src="Bunnyfeli.png" alt="conejito feliz">.</p>
   </section>
 
   <!-- ============ PÁGINA 2 ============ -->
   <section class="pagina" data-cancion="Segundaparte.mp3">
     <h1>Lo que quería decirte</h1>
-    <p>Quería agradecerte por el tiempo que hablamos. Lo sé, fue muy poco.</p>
-    <p>Pero fueron 3 o 4 semanas en las que, a pesar de interactuar solo por el trabajo, me diste demasiada paz y una tranquilidad tan natural. Pero justamente esos días no estaba pasando por un buen momento y, a pesar de que intenté hablar contigo más allá del trabajo, no lo pude lograr.</p>
-    <p>Te doy las gracias por este mensaje porque, a pesar de que mi forma de verte cambió de forma repentina, me diste una tranquilidad muy cómoda.</p>
-    <p>Al día de hoy, cuando veas este mensaje, yo ya estaré mejor. Y a pesar de que mis sentimientos se confundieron contigo y nunca pude decírtelo, mi agradecimiento está en este regalo. Nunca logré saber si fui correspondido, si ya tenías a alguien o si simplemente no importaba. Siempre se me hizo difícil entenderte, jsjsjs.</p>
-    <p>Espero que la hayas pasado bien en velitas. Espero que este regalo también te haya alegrado el día, la noche e incluso la madrugada. Aprovecharé también para desearte un feliz fin de año y que la pases muy bien el 31.</p>
+    <p>Realmente te quiero agradecer por el tiempo que hablamos, a pesar de que fue muy corto.</p>
+    <p>Pero en ese tiempo en el que logramos interactuar de cierta manera, incluso si se trataba de trabajo, sentí demasiada paz y tranquilidad estando a tu lado.</p>
+    <p>Justamente por esos días estaba pasando por varias cosas que me tenían de mal en peor, y aun así tuve la oportunidad de hablar contigo cada día que pasaba, y me daba la sensación de olvidar esos problemas e incluso de tener un apoyo para afrontarlos. Pero lastimosamente, cada vez que intentaba acercarme a ti fuera del trabajo, nunca lo lograba jajaja.</p>
+    <p>Te agradezco de corazón y me disculpo contigo también, porque, a pesar de que sentí interés hacia ti, nunca te lo pude expresar. A veces no quería molestarte mucho, ya que realmente no sabía si ya tenías una pareja o si ya estabas conociendo a otra persona; entonces era difícil entender lo que pensabas y si realmente me darías la oportunidad de conocerte jsjsjs.</p>
+    <p class="pregunta">Pero,<br>a pesar de todo…</p>
   </section>
 
   <!-- ============ PÁGINA 3 (la última, palabras finales) ============ -->
   <section class="pagina" data-cancion="Partefinal.mp3">
-    <h1>Gracias</h1>
-    <p>Para finalizar, muy probablemente nunca te mencione nada sobre este regalo, así que lo dejo directamente a tu decisión: si quieres hablar o dejarlo así. Yo no le veo problema a ninguna de las dos, jdsakjd.</p>
-    <p>Aún no tengo la certeza de seguir de aquí a febrero, pero conocer a una persona como tú me hizo sentir bien, la verdad. Me hiciste reír bastante en esos momentos en que podíamos hablar, pero ahora solo queda disfrutar de lo poco que queda de este mes.</p>
-    <p>Espero que te haya gustado el regalo, y por el mensaje, pues, no espero nada, la verdad.</p>
-    <p>Espero que sigas creciendo en esa clínica,<br>que no te estreses tanto,<br>que no consigas más enemigos jajaja.<br>Toma todo con calma<br>y ten mucho cuidado en la moto.</p>
-    <p>Y recuerda que, si necesitas algo, aún puedes contar conmigo. Mientras siga en la clínica, seguiremos siendo panas. B) muehehe</p>
-    <p class="firma">Con cariño, Julian.</p>
-    <p class="nota">Si quieres, vuelve con la flecha ‹ y recorre todo otra vez.</p>
+    <h1>Gracias, Natalia.</h1>
+    <p>Yo sé que realmente no hiciste nada y que mi gratitud es demasiada en este momento xdd, pero al día de hoy ya he resuelto los problemas que me tenían destruido <!-- AQUÍ IBA :GOD: (emoji de Discord; hay que ponerlo como imagen) -->, y me siento mucho mejor. Por eso quería que esta carta estuviera llena de todo lo bueno de mis emociones que puedo dar en este momento.</p>
+    <p>Muy probablemente, después de que recibas este regalo, nunca te vaya a mencionar nada al respecto. Lo dejaré en tus manos: si quieres charlar o dejar las cosas como están, aceptaré la decisión que sea que vayas a tomar.</p>
+    <p>Ya que… aún no tengo la certeza de seguir en esta clínica de aquí a febrero, pero quiero que sepas que conocer a una persona como tú fue divertido. Me hiciste reír bastante en los momentos en que siempre podíamos hablar, incluso cuando estabas estresada.</p>
+    <p>Espero que el 7 de velitas lo hayas pasado súper bien. Espero que este regalo te haya sacado una sonrisa. También te deseo un feliz año nuevo para este 31 y 1, y también espero que no consigas más enemigos jsjsjs. Recuerda tomar todo con calma, incluso si estás hecha un caos, y por último, siempre trata de ir con cuidado en tu moto.</p>
+    <p>Para finalizar… dentro del regalo dejé el osito negro que te conté. Al final lo encontré y así podrás hacer match, para que lo puedas compartir con la persona que tú quieras. Y quiero que recuerdes que, si necesitas algo, aún puedes contar conmigo, ya que mientras siga en esta clínica seguiremos siendo panas B)</p>
+    <p class="firma">Con mucho cariño, Julian. 🧡</p>
   </section>
 
 </main>
